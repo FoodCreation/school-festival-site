@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奥村悠真の自己紹介</title>
+</head>
+<body>
+    <main>
+        <h1>奥村悠真</h1>
+        <p>ラーメンが大好きな大学生です。</p>
+
+        <h2>好きなこと</h2>
+        <ul>
+            <li>卓球をすること</li>
+            <li>ゲーム</li>
+            <li>音楽</li>
+        </ul>
+
+        <h2>目標</h2>
+        <p>責任をもって行動できる人間になる。</p>
+    </main>
+</body>
+</html>
