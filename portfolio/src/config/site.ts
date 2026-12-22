@@ -33,16 +33,16 @@ export interface Item {
 export const site = {
   // ---------- 基本情報 ----------
   siteTitle: 'My Portfolio', // 【変更してね】ブラウザのタブに出る名前
-  name: 'Your Name', // 【変更してね】名前（ローマ字）
-  nameJa: '山田 太郎', // 【変更してね】名前（日本語）
+  name: 'Keisuke Morita', // 名前（ローマ字）
+  nameJa: '森田 啓介', // 名前（日本語）
   tagline: 'Welcome to my little world', // 【変更してね】HOME の小見出し
   intro:
     'はじめまして！ここは私の自己紹介サイトです。好きなものや日々の出来事を、ゆっくり見ていってください。', // 【変更してね】
 
   // ---------- PROFILE ----------
   profile: {
-    age: '18歳', // 【変更してね】
-    hometown: '石川県', // 【変更してね】
+    age: '19歳',
+    hometown: '高知県',
     personality: '好奇心旺盛でマイペース。新しいことを試すのが好きです。', // 【変更してね】
     about:
       'ここに自己紹介文を書いてください。学校のこと、いま頑張っていること、将来の夢など、自由に書いて大丈夫です。（仮の文章です）', // 【変更してね】
@@ -123,7 +123,7 @@ export const site = {
   } as Record<string, string>,
 
   // ---------- SNS / フッター ----------
-  footer: '© 2026 Your Name', // 【変更してね】
+  footer: '© 2026 Keisuke Morita', // 【変更してね】
 }
 
 export const navItems = [
