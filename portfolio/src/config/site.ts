@@ -22,6 +22,13 @@ export interface Category {
   items: Item[]
 }
 
+export interface GachaPrize {
+  name: string
+  text: string
+  rarity: 'N' | 'R' | 'SR' | 'SSR'
+  weight: number
+}
+
 export interface Item {
   icon: IconName
   title: string
@@ -43,9 +50,8 @@ export const site = {
   profile: {
     age: '19歳',
     hometown: '高知県',
-    personality: '好奇心旺盛でマイペース。新しいことを試すのが好きです。', // 【変更してね】
-    about:
-      'ここに自己紹介文を書いてください。学校のこと、いま頑張っていること、将来の夢など、自由に書いて大丈夫です。（仮の文章です）', // 【変更してね】
+    personality: '天才',
+    about: '肉食べたい。',
     facts: [
       // 【変更してね】数字やキーワードで見せる小さなカード
       { label: '好きな季節', value: '春' },
@@ -122,6 +128,22 @@ export const site = {
     '06-night': '夜の写真（仮）',
   } as Record<string, string>,
 
+  // ---------- GACHA ----------
+  // 【変更してね】ガチャの中身。weight は「出やすさ」（大きいほど出やすい）。
+  // rarity は N / R / SR / SSR のどれか。賞品は自由に増やしたり減らしたりできます。
+  gacha: {
+    title: '今日のごはんガチャ',
+    description: 'カプセルを回して、今日食べるものを決めよう！',
+    prizes: [
+      { name: '白ごはん＋たまご', text: 'シンプルが一番。', rarity: 'N', weight: 30 },
+      { name: 'カップラーメン', text: '安定のおいしさ。', rarity: 'N', weight: 30 },
+      { name: 'から揚げ定食', text: 'ジューシーでうれしい。', rarity: 'R', weight: 20 },
+      { name: 'ハンバーグ', text: 'みんな大好き。', rarity: 'R', weight: 12 },
+      { name: 'ステーキ', text: 'ごちそうの日！', rarity: 'SR', weight: 6 },
+      { name: '焼肉食べ放題', text: '大当たり！思う存分どうぞ。', rarity: 'SSR', weight: 2 },
+    ] satisfies GachaPrize[],
+  },
+
   // ---------- SNS / フッター ----------
   footer: '© 2026 Keisuke Morita', // 【変更してね】
 }
@@ -132,4 +154,5 @@ export const navItems = [
   { to: '/hobby', label: 'HOBBY' },
   { to: '/favorite', label: 'FAVORITE' },
   { to: '/gallery', label: 'GALLERY' },
+  { to: '/gacha', label: 'GACHA' },
 ] as const
