@@ -9,8 +9,8 @@ import Home from './pages/Home'
 const Profile = lazy(() => import('./pages/Profile'))
 const Hobby = lazy(() => import('./pages/Hobby'))
 const Favorite = lazy(() => import('./pages/Favorite'))
-const Gallery = lazy(() => import('./pages/Gallery'))
 const Gacha = lazy(() => import('./pages/Gacha'))
+const SecretGacha = lazy(() => import('./pages/SecretGacha'))
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -30,8 +30,8 @@ function AnimatedRoutes() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/hobby" element={<Hobby />} />
             <Route path="/favorite" element={<Favorite />} />
-            <Route path="/gallery" element={<Gallery />} />
             <Route path="/gacha" element={<Gacha />} />
+            <Route path="/senpai" element={<SecretGacha />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

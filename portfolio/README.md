@@ -20,7 +20,6 @@ npm run build   # 本番用ビルド（dist/ に出力）
 | --- | --- |
 | 文章・名前など | `src/config/site.ts` を書き換える |
 | HOBBY / FAVORITE の写真 | `public/images/` に画像を入れ、`site.ts` の `image: "/images/ファイル名.jpg"` を設定 |
-| GALLERY の写真 | `src/assets/gallery/` に画像を入れるだけ（ファイル名順に並びます） |
 
 ## 工夫している点
 

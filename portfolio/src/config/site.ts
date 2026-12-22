@@ -7,8 +7,6 @@
  *      - HOBBY / FAVORITE の写真 → public/images/ フォルダに画像を入れ、
  *        下の image: "/images/ファイル名.jpg" を書き換える
  *        （image を "" にすると、アイコン付きのカードになります）
- *      - GALLERY の写真 → src/assets/gallery/ フォルダに画像を入れるだけ！
- *        （ファイル名の順に並びます。説明文は下の galleryCaptions で付けられます）
  * ============================================================
  */
 
@@ -25,7 +23,7 @@ export interface Category {
 export interface GachaPrize {
   name: string
   text: string
-  rarity: 'N' | 'R' | 'SR' | 'SSR'
+  rarity: 'N' | 'R' | 'SR' | 'SSR' | 'SSSSSSR'
   weight: number
 }
 
@@ -116,18 +114,6 @@ export const site = {
     },
   ],
 
-  // ---------- GALLERY ----------
-  // 写真は src/assets/gallery/ に入れるだけで自動表示されます。
-  // 説明文を付けたいときは「ファイル名（拡張子なし）: '説明'」を追加してください。
-  galleryCaptions: {
-    '01-sky': '空の写真（仮）',
-    '02-sea': '海の写真（仮）',
-    '03-flower': '花の写真（仮）',
-    '04-city': '街の写真（仮）',
-    '05-forest': '森の写真（仮）',
-    '06-night': '夜の写真（仮）',
-  } as Record<string, string>,
-
   // ---------- GACHA ----------
   // 【変更してね】ガチャの中身。weight は「出やすさ」（大きいほど出やすい）。
   // rarity は N / R / SR / SSR のどれか。賞品は自由に増やしたり減らしたりできます。
@@ -144,6 +130,20 @@ export const site = {
     ] satisfies GachaPrize[],
   },
 
+  // ---------- 隠しガチャ ----------
+  // 入り方：GACHAページのタイトルを5回タップ（または /#/senpai を直接開く）。ヒントは pages/Gacha.tsx
+  // 奥村は SSSSSSR（演出がドパミン1000%）。weight は出やすさ（奥村は少なめにしています）
+  secretGacha: {
+    title: '最強の後輩ガチャ',
+    description: '最強の後輩は誰だ…？',
+    prizes: [
+      { name: '奥村', text: '最強の後輩、降臨。', rarity: 'SSSSSSR', weight: 10 },
+      { name: '中村', text: '頼れる後輩。', rarity: 'R', weight: 30 },
+      { name: '森田', text: 'いつもがんばってる後輩。', rarity: 'R', weight: 30 },
+      { name: '楠', text: 'ムードメーカーの後輩。', rarity: 'R', weight: 30 },
+    ] satisfies GachaPrize[],
+  },
+
   // ---------- SNS / フッター ----------
   footer: '© 2026 Keisuke Morita', // 【変更してね】
 }
@@ -153,6 +153,5 @@ export const navItems = [
   { to: '/profile', label: 'PROFILE' },
   { to: '/hobby', label: 'HOBBY' },
   { to: '/favorite', label: 'FAVORITE' },
-  { to: '/gallery', label: 'GALLERY' },
   { to: '/gacha', label: 'GACHA' },
 ] as const
